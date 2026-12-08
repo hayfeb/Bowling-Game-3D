@@ -1,0 +1,680 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D Bowling Game - Motion Control</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================================= -->
+        <!-- LEFT SIDEBAR -->
+        <!-- ================================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">B</div>
+
+                <div class="brand-text">
+                    <h1>BOWLING<span>ZONE</span></h1>
+                    <p>MOTION CONTROL EDITION</p>
+                </div>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="player-card">
+
+                <div class="player-avatar">P</div>
+
+                <div class="player-info">
+                    <span class="small-label">PLAYER PROFILE</span>
+                    <h3 id="playerName">PLAYER ONE</h3>
+                    <span class="player-rank">AMATEUR BOWLER</span>
+                </div>
+
+                <button class="edit-button" id="editPlayer">
+                    ✎
+                </button>
+
+            </div>
+
+            <div class="menu-section">
+
+                <span class="section-label">MAIN MENU</span>
+
+                <nav class="main-menu">
+
+                    <button class="menu-item active" data-menu="quick">
+                        <span class="menu-icon">◈</span>
+                        <span>QUICK PLAY</span>
+                        <span class="menu-arrow">›</span>
+                    </button>
+
+                    <button class="menu-item" data-menu="practice">
+                        <span class="menu-icon">◎</span>
+                        <span>PRACTICE</span>
+                        <span class="menu-arrow">›</span>
+                    </button>
+
+                    <button class="menu-item" data-menu="how">
+                        <span class="menu-icon">▤</span>
+                        <span>HOW TO PLAY</span>
+                        <span class="menu-arrow">›</span>
+                    </button>
+
+
+                </nav>
+
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+
+            <!-- CAMERA STATUS -->
+
+            <div class="camera-card">
+
+                <div class="camera-heading">
+
+                    <div>
+                        <span class="section-label">MOTION SYSTEM</span>
+                        <h3>Camera Status</h3>
+                    </div>
+
+                    <span class="camera-indicator"></span>
+
+                </div>
+
+                <div class="camera-status">
+                    <span class="status-dot"></span>
+                    <span id="sidebarCameraStatus">NOT CONNECTED</span>
+                </div>
+
+                <p>Webcam detection will be available in the camera integration stage.</p>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <span>3D BOWLING GAME</span>
+                <span>VERSION 1.0</span>
+            </div>
+
+        </aside>
+
+
+        <!-- ================================= -->
+        <!-- MAIN GAME AREA -->
+        <!-- ================================= -->
+
+        <main class="main-content">
+
+            <!-- TOP NAVIGATION -->
+
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    <span>HOME</span>
+                    <span>/</span>
+                    <strong id="currentPage">QUICK PLAY</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        SYSTEM READY
+                    </div>
+
+                    <div class="topbar-divider"></div>
+
+                    <div class="game-version">
+                        BOWLING ARENA
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- HERO CONTENT -->
+
+            <section class="hero-section">
+
+                <div class="hero-content">
+
+                    <div class="hero-tag">
+                        <span class="gold-line"></span>
+                        PREMIUM BOWLING EXPERIENCE
+                    </div>
+
+                    <h2>
+                        MASTER THE
+                        <span>LANE.</span>
+                    </h2>
+
+                    <p>
+                        Step into the arena. Control your throw.
+                        Experience the next generation of motion-controlled bowling.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                    <button
+                        class="primary-button"
+                        id="startGame"
+                        >
+
+                        <span>▶</span>
+                        START GAME
+
+                    </button>
+
+                        <button class="secondary-button" id="openHow">
+                            HOW TO PLAY
+                            <span>↗</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+        
+
+            </section>
+
+
+            <!-- BOWLING ARENA PREVIEW -->
+
+            <section class="arena-section">
+
+                <div class="arena-header">
+
+                    <div>
+                        <span class="section-label">THE PLAYING FIELD</span>
+                        <h2>BOWLING ARENA</h2>
+                    </div>
+
+                    <div class="arena-badge">
+                        <span class="status-dot"></span>
+                        ARENA PREVIEW
+                    </div>
+
+                </div>
+
+
+                <!-- ARENA VISUAL -->
+
+                <div class="arena-preview">
+
+                    <div class="arena-background">
+
+                        <div class="ceiling-lights">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="back-wall">
+
+                            <div class="wall-sign">
+                                <span>THE</span>
+                                <strong>BOWLING CLUB</strong>
+                                <small>EST. 2026</small>
+                            </div>
+
+                            <div class="wall-light"></div>
+
+                        </div>
+
+                        <div class="lane-area">
+
+                            <div class="lane">
+
+                                <div class="lane-arrows">
+                                    <span>◆</span>
+                                    <span>◆</span>
+                                    <span>◆</span>
+                                    <span>◆</span>
+                                    <span>◆</span>
+                                </div>
+
+                                <div class="pins">
+
+                                    <div class="pin-row">
+                                        <span class="pin"></span>
+                                    </div>
+
+                                    <div class="pin-row">
+                                        <span class="pin"></span>
+                                        <span class="pin"></span>
+                                    </div>
+
+                                    <div class="pin-row">
+                                        <span class="pin"></span>
+                                        <span class="pin"></span>
+                                        <span class="pin"></span>
+                                    </div>
+
+                                    <div class="pin-row">
+                                        <span class="pin"></span>
+                                        <span class="pin"></span>
+                                        <span class="pin"></span>
+                                        <span class="pin"></span>
+                                    </div>
+
+                                </div>
+
+                                <div class="lane-ball"></div>
+
+                            </div>
+
+                            <div class="gutter left-gutter"></div>
+                            <div class="gutter right-gutter"></div>
+
+                        </div>
+
+                        <div class="arena-floor"></div>
+
+                    </div>
+
+
+                    <div class="arena-overlay">
+
+                        <div class="arena-caption">
+                            <span>PROFESSIONAL BOWLING LANE</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOTTOM GAME INFORMATION -->
+
+            <section class="bottom-section">
+
+                <div class="game-info-card">
+
+                    <span class="section-label">GAME MODE</span>
+
+                    <h3 id="gameMode">QUICK PLAY</h3>
+
+                    <p id="gameDescription">
+                        Start a new bowling session and challenge yourself.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="main-footer">
+
+                <span>© 2026 3D BOWLING GAME - MOTION CONTROL</span>
+
+                <span>POWERED BY THREE.JS & MEDIAPIPE</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- INFORMATION MODAL -->
+    <!-- ================================= -->
+
+    <div class="modal-overlay" id="modal">
+
+        <div class="modal-box">
+
+            <button class="modal-close" id="closeModal">×</button>
+
+            <span class="section-label" id="modalLabel">INFORMATION</span>
+
+            <h2 id="modalTitle">GAME INFORMATION</h2>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT INTERACTION -->
+    <!-- ================================= -->
+
+    <script>
+
+        const menuItems = document.querySelectorAll(".menu-item");
+
+        const currentPage = document.getElementById("currentPage");
+
+        const gameMode = document.getElementById("gameMode");
+
+        const gameDescription = document.getElementById("gameDescription");
+
+        const modal = document.getElementById("modal");
+
+        const modalTitle = document.getElementById("modalTitle");
+
+        const modalContent = document.getElementById("modalContent");
+
+        const modalLabel = document.getElementById("modalLabel");
+
+
+        const menuData = {
+
+            quick: {
+                name: "QUICK PLAY",
+                description: "Start a new bowling session and challenge yourself."
+            },
+
+            practice: {
+                name: "PRACTICE",
+                description: "Practice your bowling direction and throwing movement."
+            },
+
+            how: {
+                name: "HOW TO PLAY",
+                description: "Learn the basic controls of the bowling game."
+            },
+
+            scores: {
+                name: "HIGH SCORES",
+                description: "View your bowling achievements."
+            },
+
+            settings: {
+                name: "SETTINGS",
+                description: "Manage your game preferences."
+            },
+
+            camera: {
+                name: "CAMERA CALIBRATION",
+                description: "Prepare your webcam for motion control."
+            }
+
+        };
+
+
+        function showModal(title, label, content) {
+
+            modalTitle.textContent = title;
+
+            modalLabel.textContent = label;
+
+            modalContent.innerHTML = content;
+
+            modal.classList.add("show");
+
+        }
+
+
+        let selectedGameMode = "quick";
+
+function selectMenu(menu) {
+
+    const data = menuData[menu];
+
+    if (!data) return;
+
+    selectedGameMode = menu;
+
+            menuItems.forEach(item => {
+
+                item.classList.toggle(
+                    "active",
+                    item.dataset.menu === menu
+                );
+
+            });
+
+            currentPage.textContent = data.name;
+
+            gameMode.textContent = data.name;
+
+            gameDescription.textContent = data.description;
+
+
+            if (menu === "how") {
+
+                showModal(
+                    "HOW TO PLAY",
+                    "GAME GUIDE",
+
+                    `
+                    <div class="modal-list">
+                        <p><strong>01.</strong> Stand in front of your laptop camera.</p>
+                        <p><strong>02.</strong> Position your right hand in front of your body.</p>
+                        <p><strong>03.</strong> Move your hand left or right to aim.</p>
+                        <p><strong>04.</strong> Swing your hand forward to throw the ball.</p>
+                        <p><strong>05.</strong> Knock down all ten bowling pins.</p>
+                    </div>
+                    <p class="modal-note">
+                        Camera controls will be implemented in a later development stage.
+                    </p>
+                    `
+                );
+
+            }
+
+
+            if (menu === "scores") {
+
+                showModal(
+                    "HIGH SCORES",
+                    "PLAYER RECORDS",
+
+                    `
+                    <div class="score-placeholder">
+                        <span>BEST SCORE</span>
+                        <strong>000</strong>
+                        <small>No records yet</small>
+                    </div>
+                    `
+                );
+
+            }
+
+
+            if (menu === "settings") {
+
+                showModal(
+                    "SETTINGS",
+                    "GAME CONFIGURATION",
+
+                    `
+                    <div class="modal-list">
+                        <p>Graphics: 3D graphics configuration will be available later.</p>
+                        <p>Camera: Webcam settings will be available after integration.</p>
+                        <p>Audio: Sound settings will be added in a later stage.</p>
+                    </div>
+                    `
+                );
+
+            }
+
+
+            
+if (menu === "camera") {
+
+    showModal(
+        "CAMERA CALIBRATION",
+        "MOTION CONTROL SYSTEM",
+
+        `
+        <div class="camera-panel">
+
+            <div class="camera-screen">
+
+                <video
+                    id="bowlingVideo"
+                    autoplay
+                    playsinline
+                    muted
+                    style="display:none;">
+                </video>
+
+                <canvas
+                    id="poseCanvas"
+                    style="
+                        width:100%;
+                        max-width:640px;
+                        display:block;
+                        margin:auto;
+                        border-radius:10px;
+                        background:#111;
+                    ">
+                </canvas>
+
+                <div id="cameraStatus">
+                    CAMERA NOT CONNECTED
+                </div>
+
+            </div>
+
+            <div style="
+                display:flex;
+                gap:10px;
+                justify-content:center;
+                margin-top:18px;
+            ">
+
+                <button id="startCamera" class="menu-item">
+                    START CAMERA
+                </button>
+
+                <button id="stopCamera" class="menu-item">
+                    STOP CAMERA
+                </button>
+
+            </div>
+
+        </div>
+        `
+    );
+
+}
+
+
+        }
+
+
+        menuItems.forEach(item => {
+
+            item.addEventListener("click", () => {
+
+                selectMenu(item.dataset.menu);
+
+            });
+
+        });
+
+
+        document.getElementById("startGame").addEventListener("click", () => {
+
+    if (selectedGameMode === "practice") {
+
+        window.location.href = "./practice-play.html";
+
+    } else {
+
+        window.location.href = "./quick-play.html";
+
+    }
+
+});
+
+
+        document.getElementById("openHow").addEventListener("click", () => {
+
+            selectMenu("how");
+
+        });
+
+
+        document.getElementById("editPlayer").addEventListener("click", () => {
+
+            const currentName = document.getElementById("playerName").textContent;
+
+            const newName = prompt("Enter player name:", currentName);
+
+            if (newName && newName.trim() !== "") {
+
+                document.getElementById("playerName").textContent =
+                    newName.trim().toUpperCase();
+
+            }
+
+        });
+
+
+        document.getElementById("closeModal").addEventListener("click", () => {
+
+            modal.classList.remove("show");
+
+        });
+
+
+        modal.addEventListener("click", event => {
+
+            if (event.target === modal) {
+
+                modal.classList.remove("show");
+
+            }
+
+        });
+
+
+        // Initial menu
+
+        selectMenu("quick");
+
+    </script>
+
+
+<script type="module" src="./arena3d.js"></script>
+<script type="module" src="./camera_controller.js"></script>
+
+
+</body>
+
+</html>

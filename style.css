@@ -1,0 +1,1326 @@
+
+/* =========================================
+   3D BOWLING GAME - MOTION CONTROL
+   REALISTIC BOWLING THEME
+========================================= */
+
+:root {
+    --bg: #100f0d;
+    --panel: #191713;
+    --panel-light: #242019;
+    --gold: #c9a45c;
+    --gold-light: #e5c88d;
+    --white: #f5f2eb;
+    --muted: #999187;
+    --border: rgba(255,255,255,0.09);
+    --green: #74ba83;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    background: rgba(25,23,19,0.96);
+    border-right: 1px solid var(--border);
+    padding: 32px 30px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg,#e5c88d,#96723c);
+    color: #211a10;
+    display: grid;
+    place-items: center;
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(201,164,92,.18);
+}
+
+.brand-text h1 {
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.brand-text h1 span {
+    color: var(--gold);
+}
+
+.brand-text p {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 27px 0;
+}
+
+
+/* =========================================
+   PLAYER PROFILE
+========================================= */
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 9px;
+}
+
+.player-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#b99554,#70512a);
+    display: grid;
+    place-items: center;
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: white;
+}
+
+.player-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.small-label,
+.section-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+}
+
+.player-info h3 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 5px 0;
+}
+
+.player-rank {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.edit-button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 21px;
+    padding: 5px;
+}
+
+.edit-button:hover {
+    color: var(--gold-light);
+}
+
+
+/* =========================================
+   MENU
+========================================= */
+
+.menu-section {
+    margin-top: 5px;
+}
+
+.main-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 14px;
+    color: #a7a197;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.menu-item:hover {
+    color: var(--white);
+    background: rgba(255,255,255,.04);
+}
+
+.menu-item.active {
+    background: linear-gradient(90deg,rgba(201,164,92,.18),rgba(201,164,92,.04));
+    border-color: rgba(201,164,92,.24);
+    color: var(--gold-light);
+}
+
+.menu-icon {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
+.menu-arrow {
+    margin-left: auto;
+    font-size: 22px;
+    opacity: .6;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.statistics-section {
+    margin-top: 0;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.stat-box {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 12px;
+}
+
+.stat-box span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.stat-box strong {
+    display: block;
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 28px;
+    margin-top: 7px;
+    color: var(--gold-light);
+}
+
+
+/* =========================================
+   CAMERA STATUS
+========================================= */
+
+.camera-card {
+    margin-top: 25px;
+    padding: 17px;
+    background: #201e18;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.camera-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.camera-heading h3 {
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.camera-indicator {
+    width: 9px;
+    height: 9px;
+    background: #8a7760;
+    border-radius: 50%;
+}
+
+.camera-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 17px;
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 9px rgba(116,186,131,.5);
+}
+
+.camera-card .status-dot {
+    background: #9b8a72;
+    box-shadow: none;
+}
+
+.camera-card p {
+    color: #827c72;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #756e63;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    padding: 0 36px;
+    min-width: 0;
+    background:
+        radial-gradient(ellipse at 75% 35%,rgba(132,95,43,.09),transparent 45%),
+        #100f0d;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.breadcrumb strong {
+    color: var(--gold-light);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.topbar-divider {
+    height: 20px;
+    width: 1px;
+    background: var(--border);
+}
+
+.game-version {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 245px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+    padding: 30px 0;
+}
+
+.hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.gold-line {
+    height: 2px;
+    width: 25px;
+    background: var(--gold);
+}
+
+.hero-content h2 {
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: clamp(48px,6vw,78px);
+    line-height: .95;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 17px;
+}
+
+.hero-content h2 span {
+    color: var(--gold);
+}
+
+.hero-content p {
+    color: #9e988d;
+    max-width: 420px;
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 13px 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    transition: .25s;
+}
+
+.primary-button {
+    color: #241c10;
+    background: linear-gradient(135deg,#e3c584,#ae8442);
+    border: none;
+}
+
+.primary-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.primary-button span {
+    margin-right: 9px;
+}
+
+.secondary-button {
+    color: var(--white);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.secondary-button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.secondary-button span {
+    margin-left: 8px;
+}
+
+.hero-decoration {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 18px;
+    opacity: .6;
+}
+
+.decoration-line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+}
+
+
+/* =========================================
+   ARENA SECTION
+========================================= */
+
+.arena-section {
+    padding-top: 27px;
+}
+
+.arena-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.arena-header h2 {
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.arena-badge {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    border: 1px solid rgba(201,164,92,.25);
+    padding: 9px 12px;
+    border-radius: 4px;
+}
+
+.arena-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    background: var(--gold);
+}
+
+
+/* =========================================
+   ARENA PREVIEW
+========================================= */
+
+.arena-preview {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    border: 1px solid rgba(201,164,92,.25);
+    border-radius: 8px;
+    background: #17120d;
+}
+
+.arena-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 55%,rgba(209,154,77,.23),transparent 50%),
+        linear-gradient(180deg,#17130e,#35251a 48%,#17110c);
+}
+
+
+/* CEILING LIGHTS */
+
+.ceiling-lights {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 70px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.ceiling-lights span {
+    height: 3px;
+    width: 55px;
+    background: #f6d89b;
+    box-shadow: 0 0 20px 5px rgba(240,187,94,.5);
+}
+
+
+/* BACK WALL */
+
+.back-wall {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 30px;
+    height: 100px;
+    background:
+        linear-gradient(90deg,#21170f,#45301e 50%,#21170f);
+    border-bottom: 4px solid #8e6536;
+    box-shadow: 0 10px 20px rgba(0,0,0,.5);
+}
+
+.wall-sign {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(228,183,99,.5);
+}
+
+.wall-sign span {
+    display: block;
+    font-size: 9px;
+}
+
+.wall-sign strong {
+    display: block;
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 24px;
+}
+
+.wall-sign small {
+    font-size: 8px;
+}
+
+.wall-light {
+    position: absolute;
+    width: 70px;
+    height: 4px;
+    background: #e9bb75;
+    right: 12%;
+    top: 35px;
+    box-shadow: 0 0 20px 5px rgba(233,187,117,.4);
+}
+
+
+/* LANE */
+
+.lane-area {
+    position: absolute;
+    top: 130px;
+    left: 12%;
+    right: 12%;
+    height: 190px;
+    perspective: 600px;
+}
+
+.lane {
+    position: absolute;
+    width: 78%;
+    height: 220px;
+    left: 11%;
+    top: -5px;
+    transform: rotateX(30deg);
+    transform-origin: top center;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(73,39,14,.18) 15px,
+            rgba(255,218,150,.12) 18px,
+            transparent 40px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #9e6935 0px,
+            #b7834b 10px,
+            #805027 20px,
+            #b17a42 32px
+        );
+
+    border-left: 7px solid #5e3b20;
+    border-right: 7px solid #5e3b20;
+
+    box-shadow:
+        inset 0 0 20px rgba(0,0,0,.3),
+        0 0 20px rgba(0,0,0,.6);
+}
+
+.lane-arrows {
+    position: absolute;
+    top: 100px;
+    left: 20%;
+    right: 20%;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(53,31,15,.7);
+    font-size: 13px;
+}
+
+.pins {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.pin-row {
+    display: flex;
+    gap: 9px;
+}
+
+.pin {
+    display: block;
+    width: 13px;
+    height: 31px;
+    background:
+        linear-gradient(90deg,#a5a5a5,#fff 35%,#e8e8e8 65%,#a5a5a5);
+    border-radius: 45% 45% 35% 35%;
+    position: relative;
+    box-shadow: 0 3px 4px rgba(0,0,0,.4);
+}
+
+.pin::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #b82c26;
+}
+
+.lane-ball {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 25%,#e2b57a,#734020 65%,#29180d);
+    box-shadow: 0 4px 9px rgba(0,0,0,.5);
+}
+
+
+/* GUTTERS */
+
+.gutter {
+    position: absolute;
+    top: 0;
+    width: 9%;
+    height: 190px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #4b3321,
+            #80613e 8px,
+            #3a291a 16px
+        );
+    border-top: 2px solid #a27b4d;
+    transform: rotateX(30deg);
+    transform-origin: top center;
+}
+
+.left-gutter {
+    left: 2%;
+}
+
+.right-gutter {
+    right: 2%;
+}
+
+
+/* FLOOR */
+
+.arena-floor {
+    position: absolute;
+    bottom: 0;
+    height: 45px;
+    width: 100%;
+    background: linear-gradient(180deg,#3b291c,#17100b);
+    border-top: 1px solid rgba(255,210,140,.25);
+}
+
+
+/* ARENA OVERLAY */
+
+.arena-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.lane-number {
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    background: rgba(0,0,0,.5);
+    padding: 9px 13px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.lane-number strong {
+    color: var(--gold-light);
+    margin-left: 5px;
+    font-size: 13px;
+}
+
+.arena-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255,255,255,.7);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   BOTTOM INFORMATION
+========================================= */
+
+.bottom-section {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.game-info-card {
+    padding: 17px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    border-radius: 7px;
+}
+
+.game-info-card h3 {
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+.game-info-card p {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.muted-text {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 22px;
+    padding: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #6d675e;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    background: #211d17;
+    border: 1px solid rgba(201,164,92,.35);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    animation: modalIn .25s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 28px;
+}
+
+.modal-close:hover {
+    color: white;
+}
+
+.modal-box h2 {
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 35px;
+    margin-top: 9px;
+    margin-bottom: 20px;
+}
+
+.modal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.modal-list p {
+    color: #c5bdb0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.modal-list strong {
+    color: var(--gold);
+}
+
+.modal-note {
+    margin-top: 20px;
+    color: var(--gold);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.score-placeholder {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+}
+
+.score-placeholder span,
+.score-placeholder small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.score-placeholder strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'Barlow Condensed',sans-serif;
+    font-size: 65px;
+    margin: 10px 0;
+}
+
+.camera-placeholder {
+    padding: 25px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.camera-placeholder-icon {
+    color: var(--gold);
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.camera-placeholder strong {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.camera-placeholder p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .app-container {
+        grid-template-columns: 300px minmax(0,1fr);
+    }
+
+    .sidebar {
+        padding: 25px 20px;
+    }
+
+    .main-content {
+        padding: 0 22px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .sidebar-footer {
+        margin-top: 25px;
+    }
+
+    .main-content {
+        padding: 0 18px;
+    }
+
+    .topbar {
+        height: 60px;
+    }
+
+    .topbar-right {
+        gap: 8px;
+    }
+
+    .game-version,
+    .topbar-divider {
+        display: none;
+    }
+
+    .hero-section {
+        min-height: 260px;
+    }
+
+    .hero-content h2 {
+        font-size: 55px;
+    }
+
+    .arena-preview {
+        height: 280px;
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+    .main-footer {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .arena-header h2 {
+        font-size: 21px;
+    }
+
+    .arena-badge {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================
+   THREE.JS BOWLING ARENA
+========================================= */
+
+.arena-preview {
+    position: relative;
+    isolation: isolate;
+    background: #17120e;
+}
+
+.arena-preview canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.arena-overlay {
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* ARENA VISUAL IMPROVEMENT */
+
+.arena-preview {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    height: 480px;
+    overflow: hidden;
+    background: #17120e;
+    border-radius: 8px;
+}
+
+.arena-preview canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+
+/* =================================================
+   LUXURY DARK BOWLING - ARENA
+================================================= */
+
+.arena-preview {
+    position: relative !important;
+    width: 100%;
+    height: 480px;
+    min-height: 480px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #100d0a;
+    border: 1px solid rgba(190, 145, 75, 0.35);
+    border-radius: 8px;
+}
+
+/* Three.js canvas */
+
+.arena-preview canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0;
+    outline: none;
+}
+
+/* Existing arena information */
+
+.arena-preview .arena-overlay {
+    position: relative;
+    z-index: 2;
+}
+
+/* Arena decorative elements */
+
+.arena-preview .lane-label,
+.arena-preview .arena-label,
+.arena-preview .arena-footer {
+    z-index: 2;
+}
+
+/* Keep arena contents within container */
+
+.arena-preview > * {
+    box-sizing: border-box;
+}
+
+/* Responsive laptop screen */
+
+@media (max-width: 1100px) {
+
+    .arena-preview {
+        height: 420px;
+        min-height: 420px;
+    }
+
+}
+
+/* Smaller screen */
+
+@media (max-width: 768px) {
+
+    .arena-preview {
+        height: 360px;
+        min-height: 360px;
+    }
+
+}
+
+
+/* =========================================
+   OPEN LUXURY BOWLING - THREE LANES
+========================================= */
+
+.arena-preview {
+    position: relative !important;
+    width: 100%;
+    height: 520px;
+    min-height: 520px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #100d0a;
+    border: 1px solid rgba(194, 154, 85, 0.4);
+    border-radius: 8px;
+}
+
+.arena-preview canvas {
+    position: absolute !important;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0;
+    outline: none;
+}
+
+/* Keep existing interface above the 3D scene */
+
+.arena-preview .arena-overlay,
+.arena-preview .lane-label,
+.arena-preview .arena-label,
+.arena-preview .arena-footer {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Laptop */
+
+@media (max-width: 1200px) {
+    .arena-preview {
+        height: 460px;
+        min-height: 460px;
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 768px) {
+    .arena-preview {
+        height: 380px;
+        min-height: 380px;
+    }
+}
+
+
+/* =========================================
+   FIX: THREE.JS CANVAS VISIBILITY
+========================================= */
+
+/* Hide old CSS-based bowling arena */
+.arena-preview .arena-background {
+    display: none !important;
+}
+
+/* Three.js canvas must be visible */
+.arena-preview canvas {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    z-index: 1 !important;
+}
+
+/* Keep existing arena labels above canvas */
+.arena-preview .arena-overlay {
+    position: absolute !important;
+    inset: 0;
+    z-index: 2 !important;
+    pointer-events: none;
+}

@@ -1,0 +1,366 @@
+
+/* =====================================
+   QUICK PLAY - GAME PAGE
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #100d0a;
+    color: #f4ead8;
+    font-family: Arial, sans-serif;
+}
+
+.game-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+/* HEADER */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(194, 154, 85, 0.35);
+}
+
+.brand-label {
+    color: #c29a55;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.game-brand h1 {
+    margin: 8px 0 0;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.back-button {
+    padding: 12px 20px;
+    color: #e8c783;
+    border: 1px solid #8c6a35;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* MAIN LAYOUT */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.game-arena-section {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.section-heading span {
+    color: #c29a55;
+    font-size: 11px;
+}
+
+/* THREE.JS ARENA */
+
+.arena-preview {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 230px);
+    min-height: 520px;
+    overflow: hidden;
+    background: #100d0a;
+    border: 1px solid rgba(194, 154, 85, 0.4);
+    border-radius: 8px;
+}
+
+.arena-preview canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* GAME PANEL */
+
+.game-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 520px;
+    height: calc(100vh - 230px);
+}
+
+.game-panel .panel-card:last-child {
+    flex: 1;
+}
+
+.panel-card {
+    padding: 20px;
+    background: #1b1712;
+    border: 1px solid rgba(194, 154, 85, 0.3);
+    border-radius: 8px;
+}
+
+.panel-card h2 {
+    margin: 0 0 20px;
+    color: #c29a55;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 12px;
+}
+
+.game-info span {
+    color: #958979;
+}
+
+.game-info strong {
+    color: #f4ead8;
+}
+
+#cameraStatus {
+    margin-bottom: 15px;
+    color: #d8b66f;
+    font-size: 11px;
+}
+
+.game-button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 13px;
+    background: #a77b35;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.game-button.secondary {
+    background: #33291d;
+    border: 1px solid #8c6a35;
+}
+
+.game-button:hover {
+    opacity: 0.85;
+}
+
+.game-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.camera-preview-canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+.empty-score {
+    color: #958979;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .game-panel {
+    height: auto;
+    min-height: auto;
+}
+
+.game-panel .panel-card:last-child {
+    flex: initial;
+}
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .game-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .game-page {
+        padding: 12px;
+    }
+
+    .game-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .game-brand h1 {
+        font-size: 20px;
+    }
+
+    .game-panel {
+        display: flex;
+    }
+
+    .arena-preview {
+        height: 400px;
+        min-height: 400px;
+    }
+}
+
+
+/* =========================================
+   PRACTICE PLAY - PANEL IMPROVEMENT
+========================================= */
+
+.practice-page .game-panel {
+    gap: 16px;
+}
+
+.practice-page .panel-card {
+    padding: 18px;
+    background: #1b1712;
+    border: 1px solid rgba(194, 154, 85, 0.35);
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.practice-page .panel-card h2 {
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(194, 154, 85, 0.2);
+    color: #c29a55;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.practice-page .panel-card p {
+    margin: 10px 0 16px;
+    color: #d8cbb8;
+    font-size: 12px;
+}
+
+.practice-page .panel-card h3 {
+    margin: 15px 0 5px;
+    color: #a99578;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.practice-page .panel-card strong {
+    display: block;
+    color: #f4ead8;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* CAMERA STATUS */
+
+.practice-page #cameraStatus {
+    margin: 0 0 14px;
+    color: #d8b66f;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* CAMERA BUTTONS */
+
+.practice-page #startCamera,
+.practice-page #stopCamera {
+    width: 100%;
+    min-height: 38px;
+    margin: 0 0 9px;
+    padding: 10px;
+    border: 1px solid #a77b35;
+    border-radius: 4px;
+    background: #a77b35;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.practice-page #stopCamera {
+    background: #33291d;
+    border-color: #8c6a35;
+}
+
+.practice-page #startCamera:hover,
+.practice-page #stopCamera:hover {
+    filter: brightness(1.2);
+}
+
+/* WEBCAM PREVIEW */
+
+
+/* =========================================
+   WEBCAM PREVIEW - SINGLE DISPLAY
+========================================= */
+
+/* Video asli tetap aktif untuk MediaPipe,
+   tetapi tidak ditampilkan */
+
+.practice-page #bowlingVideo {
+    display: none !important;
+}
+
+/* Hanya tampilkan canvas webcam */
+
+.practice-page #poseCanvas {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 220px;
+    margin: 10px 0 0;
+    object-fit: contain;
+    border: 1px solid rgba(194, 154, 85, 0.35);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    .practice-page .game-panel {
+        display: flex;
+        flex-direction: column;
+    }
+
+}

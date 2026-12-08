@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Play - Luxury Bowling</title>
+
+    <link rel="stylesheet" href="./game.css">
+
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <main class="game-page">
+
+        <!-- HEADER -->
+        <header class="game-header">
+
+            <div class="game-brand">
+                <span class="brand-label">LUXURY BOWLING</span>
+                <h1>QUICK PLAY</h1>
+            </div>
+
+            <a href="./index.html" class="back-button">
+                ← BACK TO HOME
+            </a>
+
+        </header>
+
+
+        <!-- GAME CONTENT -->
+        <section class="game-layout">
+
+            <!-- ARENA -->
+            <div class="game-arena-section">
+
+                <div class="section-heading">
+                    <h2>3D BOWLING ARENA</h2>
+                    <span>3 LANES · 30 PINS</span>
+                </div>
+
+                <div class="arena-preview">
+                    <!-- Arena Three.js akan ditampilkan di sini -->
+                </div>
+
+            </div>
+
+
+            <!-- GAME PANEL -->
+            <aside class="game-panel">
+
+                <div class="panel-card">
+
+                    <h2>GAME INFORMATION</h2>
+
+                    <div class="game-info">
+                        <span>GAME MODE</span>
+                        <strong>QUICK PLAY</strong>
+                    </div>
+
+                    <div class="game-info">
+                        <span>FRAME</span>
+                        <strong id="currentFrame">01 / 10</strong>
+                    </div>
+
+                    <div class="game-info">
+                        <span>PLAYER</span>
+                        <strong>PLAYER 01</strong>
+                    </div>
+
+                    <div class="game-info">
+                        <span>TOTAL SCORE</span>
+                        <strong id="totalScore">0</strong>
+                        <p id="gameStatus">GAME IN PROGRESS</p>
+                        <button id="resetGame" class="game-button secondary">
+                            RESET GAME
+                        </button>
+                    </div>
+
+
+                </div>
+
+
+                <div class="panel-card">
+
+                    <h2>CAMERA CONTROL</h2>
+
+                    <div id="cameraStatus">
+                        CAMERA NOT CONNECTED
+                    </div>
+
+                    <button id="startCamera" class="game-button">
+                        START CAMERA
+                    </button>
+
+                    <button id="stopCamera" class="game-button secondary">
+                        STOP CAMERA
+                    </button>
+
+                    <video
+                        id="bowlingVideo"
+                        autoplay
+                        playsinline
+                        muted
+                        style="display:none;">
+                    </video>
+
+                    <canvas
+                        id="poseCanvas"
+                        class="camera-preview-canvas">
+                    </canvas>
+
+                </div>
+
+
+                <div class="panel-card">
+
+                    <h2>FRAME SCORE</h2>
+
+                    <div id="frameScoreList">
+                        <div class="empty-score">
+                            Waiting for first throw...
+                        </div>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- GAME SCRIPTS -->
+    <script type="module" src="./arena3d.js"></script>
+    <script type="module" src="./camera_controller.js"></script>
+    <script type="module" src="./quick_play.js"></script>
+
+</body>
+</html>

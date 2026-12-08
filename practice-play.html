@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Practice Play - Luxury Bowling</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./game.css">
+
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+}
+</script>
+
+</head>
+
+<body class="practice-page">
+
+    <main class="game-page">
+
+        <header class="game-header">
+
+            <div>
+                <h1>LUXURY BOWLING</h1>
+                <p>PRACTICE PLAY</p>
+            </div>
+
+            <a href="./index.html" class="back-button">
+                BACK TO HOME
+            </a>
+
+        </header>
+
+        <section class="game-layout">
+
+            <div class="game-arena-section">
+
+                <div class="arena-preview"></div>
+
+            </div>
+
+            <aside class="game-panel">
+
+                <div class="panel-card">
+                    <h2>PRACTICE INFORMATION</h2>
+
+                    <p>Mode: Free Practice</p>
+
+                    <h3>THROWS</h3>
+                    <strong id="practiceThrows">0</strong>
+
+                    <h3>TOTAL PINS DOWN</h3>
+                    <strong id="practicePinsDown">0</strong>
+                </div>
+
+                <div class="panel-card">
+
+                    <h2>CAMERA CONTROL</h2>
+
+                    <p id="cameraStatus">CAMERA NOT CONNECTED</p>
+
+                    <button id="startCamera">
+                        START CAMERA
+                    </button>
+
+                    <button id="stopCamera">
+                        STOP CAMERA
+                    </button>
+
+                    <video
+                        id="bowlingVideo"
+                        autoplay
+                        playsinline>
+                    </video>
+
+                    <canvas id="poseCanvas"></canvas>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./arena3d.js"></script>
+    <script type="module" src="./camera_controller.js"></script>
+    <script type="module" src="./practice_play.js"></script>
+
+</body>
+</html>
